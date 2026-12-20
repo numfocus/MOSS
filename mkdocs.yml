@@ -13,6 +13,8 @@ plugins:
           options:
             allow_inspection: false
             docstring_style: google
+            show_root_heading: true
+            heading_level: 3
             show_source: false
 watch:
   - backend/utils
