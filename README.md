@@ -171,6 +171,17 @@ The `.env` file is crucial for configuring the application. Here is a detailed b
 * **`OPENALEX_EMAIL`**: **(Recommended)** Your email address for the OpenAlex API "polite pool" to get better rate limits.
 * **`VITE_API_BASE_URL`**: The base URL for the backend API, used by the frontend.
 
+## Project documentation
+
+From the repository root, run `uv run --only-group docs mkdocs serve` to
+preview the site at http://127.0.0.1:8000/. If the API is already using
+port 8000, append `-a 127.0.0.1:8001`.
+
+Run `uv run --only-group docs mkdocs build --strict` to check links and
+API references and write the static site to `site/`. Add Markdown pages
+under `docs/` and list them in `mkdocs.yml`. The Python reference is
+generated from source docstrings without starting the API or database.
+
 ## Database Migrations
 
 If you make changes to the database models (`backend/data/models/`) later, you will need to:

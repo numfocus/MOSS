@@ -1,0 +1,18 @@
+site_name: MOSS
+repo_url: https://github.com/numfocus/MOSS
+nav:
+  - Overview: index.md
+  - Query roadmap: user_queries_roadmap.md
+  - Python utilities: reference.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            allow_inspection: false
+            docstring_style: google
+            show_source: false
+watch:
+  - backend/utils

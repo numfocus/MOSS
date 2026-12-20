@@ -30,6 +30,10 @@ Repository = "https://github.com/numfocus/MOSS"
 dev = [
     "poethepoet>=0.36.0",
 ]
+docs = [
+    "mkdocs>=1.6,<2",
+    "mkdocstrings[python]>=1,<2",
+]
 analysis = [
     "networkx>=3.5",
     "python-louvain>=0.16",
