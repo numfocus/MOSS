@@ -29,14 +29,20 @@ Repository = "https://github.com/numfocus/MOSS"
 [dependency-groups]
 dev = [
     "poethepoet>=0.36.0",
+    "pytest>=8.0.0",
 ]
 analysis = [
     "networkx>=3.5",
     "python-louvain>=0.16",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
 [tool.poe.tasks]
 # --- Setup Tasks ---
+test = { cmd = "uv run pytest", help = "Run the automated test suite." }
 setup-db = { cmd = "uv run python scripts/setup_db.py", help = "Run database migrations to set up the schema." }
 install-frontend = { cmd = "pnpm --dir frontend install", help = "Install frontend dependencies." }
 setup = { sequence = ["install-frontend", "setup-db"], help = "Set up the database and install frontend dependencies." }
